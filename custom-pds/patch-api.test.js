@@ -37,6 +37,8 @@ function runFixture(name, compressionCall, authCall = 'authRoutes.createRouter(c
   assert.ok(marker > compression, name + ': Kelo middleware must be registered after compression')
   assert.ok(marker < auth, name + ': Kelo middleware must be registered before OAuth/auth routes')
   assert.equal(patched.split('Kelo ID proof issuer. This route is server-to-server only.').length - 1, 1)
+  assert.ok(patched.includes("app.get('/', (_req, res) => {"), name + ': branded homepage route must be installed')
+  assert.ok(patched.includes('Kelo PDS — Infrastructure Kelo Social'), name + ': branded homepage content must be present')
 }
 
 try {
